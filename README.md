@@ -70,9 +70,3 @@ different ones.
   and fuse with the ESP32. Don't fit a larger fuse to get around this.
 - This is for **12 V DC only**. No mains voltage goes in the case.
 - **Never join LIGHTS − to 12V −.** The lights would stay at full brightness.
-
-## Status
-
-Built, installed and working. The YAML compiles with ESPHome 2026.11.2 and runs on
-the board. The combined wattage of the light sets hasn't been measured. This is a
-hobby project, so have someone qualified check it before you rely on it.
