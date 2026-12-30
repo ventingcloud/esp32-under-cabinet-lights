@@ -21,10 +21,6 @@ Both light sets share one dimmer, so they always switch and dim together.
 |---|---|
 | ![The closed case taped inside the cabinet, next to the hinge](docs/images/installed.jpg) | ![The open case with all parts wired](docs/images/inside.jpg) |
 
-In this build, the + and − Wagos of each pair sit in each other's places, so they
-don't match the names on the case floor. The connections are the same. Follow the
-[wiring tables](docs/wiring.md), not the positions in the photo.
-
 ## What's here
 
 | Path | What it is |
