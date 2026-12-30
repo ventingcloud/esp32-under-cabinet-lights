@@ -1,0 +1,131 @@
+# Under-cabinet lights: hinge touch + Home Assistant
+# Board: ORIGINAL ESP32 dev board (ESP32-WROOM-32), not S2/S3/C3/C6.
+
+substitutions:
+  # Brightness of each step, 0.0 to 1.0. Adjust to taste.
+  level_low: "0.35"
+  level_med: "0.65"
+  level_high: "1.0"
+  # A touch registers when the reading drops BELOW this number.
+  # Measured on this hinge: about 630 untouched, 205 to 300 touched.
+  # For another hinge or wire, set it from your own readings (see setup_mode).
+  touch_threshold: "500"
+
+esphome:
+  name: cabinet-lights
+  friendly_name: Cabinet Lights
+  on_boot:
+    priority: -100
+    then:
+      - script.execute: show_level
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret cabinet_api_key
+
+ota:
+  - platform: esphome
+    password: !secret cabinet_ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+esp32_touch:
+  # Set to true to print live touch readings to the log while tuning.
+  setup_mode: false
+
+output:
+  - platform: ledc
+    id: mosfet_pwm
+    pin: GPIO25          # P25: to MOSFET board TRIG/PWM
+    frequency: 1000Hz
+
+light:
+  - platform: monochromatic
+    id: cabinet_light
+    name: "Light"
+    output: mosfet_pwm
+    default_transition_length: 300ms
+    restore_mode: RESTORE_DEFAULT_OFF
+    on_state:
+      - script.execute: show_level
+
+# Off / Low / Medium / High picker for Home Assistant.
+# It follows the hinge, the brightness slider and automations.
+select:
+  - platform: template
+    id: light_level
+    name: "Level"
+    icon: mdi:brightness-6
+    options:
+      - "Off"
+      - "Low"
+      - "Medium"
+      - "High"
+    set_action:
+      - lambda: |-
+          float level = 0.0f;
+          if (x == "Low") level = ${level_low};
+          else if (x == "Medium") level = ${level_med};
+          else if (x == "High") level = ${level_high};
+          auto call = id(cabinet_light).make_call();
+          call.set_state(level > 0.0f);
+          if (level > 0.0f) call.set_brightness(level);
+          call.perform();
+
+script:
+  - id: show_level
+    mode: restart
+    then:
+      # Shows the nearest step if the slider is between two.
+      - lambda: |-
+          const auto &now = id(cabinet_light).remote_values;
+          const float b = now.is_on() ? now.get_brightness() : 0.0f;
+          const char *name = "High";
+          if (b <= 0.0f) name = "Off";
+          else if (b < (${level_low} + ${level_med}) / 2) name = "Low";
+          else if (b < (${level_med} + ${level_high}) / 2) name = "Medium";
+          id(light_level).publish_state(name);
+
+binary_sensor:
+  - platform: esp32_touch
+    id: hinge_touch
+    name: "Hinge Touch"
+    pin: GPIO4           # P4: hinge wire, through the 1k resistor
+    threshold: ${touch_threshold}
+    filters:
+      - delayed_on: 30ms
+      - delayed_off: 50ms
+    on_click:
+      # Tap: off > low > med > high > off.
+      # Steps up from the current brightness, even if HA set it.
+      - min_length: 20ms
+        max_length: 700ms
+        then:
+          - lambda: |-
+              const float lvl_low = ${level_low};
+              const float lvl_med = ${level_med};
+              const float lvl_high = ${level_high};
+              const auto &now = id(cabinet_light).remote_values;
+              const float b = now.is_on() ? now.get_brightness() : 0.0f;
+              float next = 0.0f;
+              if (b < lvl_low - 0.01f) next = lvl_low;
+              else if (b < lvl_med - 0.01f) next = lvl_med;
+              else if (b < lvl_high - 0.01f) next = lvl_high;
+              auto call = id(cabinet_light).make_call();
+              call.set_state(next > 0.0f);
+              if (next > 0.0f) call.set_brightness(next);
+              call.perform();
+      # Hold about 1 second, then let go: straight to off.
+      - min_length: 701ms
+        max_length: 4s
+        then:
+          - light.turn_off: cabinet_light
