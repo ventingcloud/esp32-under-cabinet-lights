@@ -2,7 +2,7 @@
 
 ![Wiring diagram](images/wiring.svg)
 
-**Do all wiring with the 12 V supply unplugged.** Strip 10 mm for the lever
+**Do all wiring with the 12 V supply unplugged.** Strip 10 mm for the Wago lever
 connectors, and tug every wire to test it.
 
 ## Connections

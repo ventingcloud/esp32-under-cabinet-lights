@@ -30,7 +30,7 @@ Install the [software](software.md) first, and keep the supply unplugged.
    screws.
 4. **MOSFET board.** Green end to the left. Tilt it under the two small hooks,
    lower it onto the pegs, then press the blue end down until it clicks.
-5. **Lever connectors.** Close the levers and press each one straight down until
+5. **Wago lever connectors.** Close the levers and press each one straight down until
    both arms click.
    - Front right: 12V − on the left, 12V + on the right, holes facing back
    - Behind the MOSFET board: LIGHTS − on the left, LIGHTS + on the right, holes
