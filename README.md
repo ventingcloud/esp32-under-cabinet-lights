@@ -5,7 +5,7 @@ the touch control on the metal cabinet hinge. An ESP32 running ESPHome replaces
 the original XD-613B touch dimmer. Everything sits in a 3D-printed case, with
 screw and lever terminals.
 
-![The closed case](docs/images/case.png)
+![The case with its lid lifted off, showing the parts inside](docs/images/case.png)
 
 ## What it does
 
