@@ -33,20 +33,23 @@ and wire.
 
 | Qty | Part | Notes |
 |---|---|---|
-| 1 | ESP32 38-pin board with screw-terminal base | DIYables, ESP-WROOM-32. Must be an original ESP32, not S2, S3, C3 or C6. |
-| 1 | PWM MOSFET board, 5–36 V, screw terminals | DIYables |
-| 1 | 12/24 V to 5 V 3 A converter with USB-C lead | PlusRoc, 200 mm lead |
+| 1 | [ESP32 38-pin board with screw-terminal base](https://www.amazon.com/dp/B0F5GJWPPZ) | DIYables, ESP-WROOM-32. Must be an original ESP32, not S2, S3, C3 or C6. |
+| 1 | [PWM MOSFET board, 5–36 V, screw terminals](https://www.amazon.com/dp/B0HL7NMKM4) | DIYables |
+| 1 | [12/24 V to 5 V 3 A converter with USB-C lead](https://www.amazon.com/dp/B09DGDQ48H) | PlusRoc, 200 mm lead |
 | 1 | 12 V 2 A DC supply | |
-| 1 | Threaded panel-mount power jack with leads | Fits an 11.2 mm hole |
-| 1 | Inline fuse holder with a 2 A, 5 × 20 mm fuse | |
+| 1 | [Threaded panel-mount power jack with leads](https://www.amazon.com/dp/B091PS6XQ4) | Fits an 11.2 mm hole |
+| 1 | [Inline fuse holder with a 2 A, 5 × 20 mm fuse](https://www.amazon.com/dp/B0DSBT9FL6) | Sold as a set. Use the 2 A fuse. |
 | 4 | 3-way lever connector, grey 222 style | 12V +, 12V −, LIGHTS +, LIGHTS − |
 | 2 | 2-way lever connector, grey 222 style | 12V IN, HINGE |
-| 1 | 1 kΩ resistor, 1/4 W | In line with the hinge wire |
+| 1 | [1 kΩ resistor, 1/2 W](https://www.amazon.com/dp/B0BR69B7GN) | In line with the hinge wire. 1/4 W is fine too. |
 | 6 | M3 × 8 pan head screw | 4 for the ESP32 base, 2 for the converter. Heads 6 mm or smaller. |
 | 4 | M3 × 12 countersunk screw | Lid |
 | – | 18–20 AWG red and black wire, 22 AWG signal wire | |
 | – | Small zip ties, heavy-duty double-sided foam tape | |
 | – | PETG, about 210 g | |
+
+Links go to the Amazon listings used for this build. Listings can change, so check
+the details before you order.
 
 The holders fit these exact parts. Measure yours before printing if you use
 different ones.
