@@ -15,6 +15,16 @@ screw and lever terminals.
 
 Both light sets share one dimmer, so they always switch and dim together.
 
+## The finished build
+
+| Installed by the hinge | Inside |
+|---|---|
+| ![The closed case taped inside the cabinet, next to the hinge](docs/images/installed.jpg) | ![The open case with all parts wired](docs/images/inside.jpg) |
+
+In this build, the + and − Wagos of each pair sit in each other's places, so they
+don't match the names on the case floor. The connections are the same. Follow the
+[wiring tables](docs/wiring.md), not the positions in the photo.
+
 ## What's here
 
 | Path | What it is |
@@ -63,6 +73,6 @@ different ones.
 
 ## Status
 
-The clips and holders were test-printed and fit. The final base and lid layout
-passed overlap checks in CAD. The final YAML passes ESPHome's config check. This
-is a hobby project, so have someone qualified check it before you rely on it.
+Built, installed and working. The YAML compiles with ESPHome 2026.11.2 and runs on
+the board. The combined wattage of the light sets hasn't been measured. This is a
+hobby project, so have someone qualified check it before you rely on it.
