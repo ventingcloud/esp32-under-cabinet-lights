@@ -38,14 +38,21 @@ sudo setfacl -m u:$USER:rw /dev/ttyUSB1
 
 ## Tune the touch
 
-`touch_threshold` starts at `500`, which is only a placeholder. The right value
-depends on your hinge and wire, so set it with everything connected.
+`touch_threshold` is `500`, set from readings on the finished build:
 
-1. Open the device's logs. With `setup_mode: true`, they show the touch reading
-   four times a second.
+| Hinge | Reading |
+|---|---|
+| Untouched | 621 to 634, usually about 630 |
+| Touched | 205 to 296 |
+
+The right value depends on the hinge and wire. If you change either, or build
+another one, tune it with everything connected:
+
+1. Set `setup_mode: true`, install, and open the device's logs. They show the
+   touch reading four times a second.
 2. Note the usual reading with nobody touching the hinge, then while touching it.
    A touch makes the number **drop**.
-3. Set `touch_threshold` about halfway between the two.
+3. Set `touch_threshold` between the two, well clear of both.
 4. Set `setup_mode: false` to stop the constant logging, and install again.
 
 | Problem | Change |

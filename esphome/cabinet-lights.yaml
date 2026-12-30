@@ -7,7 +7,8 @@ substitutions:
   level_med: "0.65"
   level_high: "1.0"
   # A touch registers when the reading drops BELOW this number.
-  # Placeholder: set it from your own log readings (see setup_mode).
+  # Measured on this hinge: about 630 untouched, 205 to 300 touched.
+  # For another hinge or wire, set it from your own readings (see setup_mode).
   touch_threshold: "500"
 
 esphome:
@@ -38,9 +39,8 @@ wifi:
   password: !secret wifi_password
 
 esp32_touch:
-  # Prints live touch readings to the log.
-  # Change to false once touch_threshold is set.
-  setup_mode: true
+  # Set to true to print live touch readings to the log while tuning.
+  setup_mode: false
 
 output:
   - platform: ledc
