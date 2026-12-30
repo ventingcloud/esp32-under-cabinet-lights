@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 840" font-family="Helvetica, Arial, sans-serif">
+<title>Wiring diagram for the under-cabinet light controller</title>
+<style>
+.b{fill:#f3f5f7;stroke:#57606a;stroke-width:1.5}.w{fill:#fdebd8;stroke:#c2701c;stroke-width:1.5}
+.r{stroke:#d1242f;stroke-width:4;fill:none}.k{stroke:#1f2328;stroke-width:4;fill:none}
+.y{stroke:#d4a000;stroke-width:4;fill:none}.p{stroke:#8250df;stroke-width:4;fill:none}.u{stroke:#6e7781;stroke-width:7;fill:none}
+.wo{stroke:#8c959f;stroke-width:6;fill:none}.wi{stroke:#fff;stroke-width:3;fill:none}
+.h{font-size:17px;font-weight:700;fill:#1f2328}.t{font-size:14px;fill:#424a53}.s{font-size:13px;font-weight:700;fill:#1f2328}
+.m{text-anchor:middle}.e{text-anchor:end}
+</style>
+<rect width="1460" height="840" fill="#fff"/>
+<path class="r" d="M170 95H220M340 95H400M530 95H590M700 95H780"/>
+<path class="k" d="M170 135H220M340 135H370V200H780"/>
+<path class="r" d="M930 90H990V400"/><path class="k" d="M930 200H940V400"/>
+<path class="r" d="M780 110H750V192A8 8 0 0 1 750 208V315H600"/>
+<path class="k" d="M820 230V350H600"/>
+<path class="u" d="M510 380V470H360"/>
+<path class="p" d="M360 540H620V480H760"/><path class="k" d="M360 590H660V520H760"/>
+<path class="y" d="M160 630V655M160 705V735M225 760H300"/>
+<path class="r" d="M1020 430H1100M1210 420H1290M1210 445H1240V560H1257A8 8 0 0 1 1273 560H1290"/>
+<path class="k" d="M1020 570H1100"/>
+<path class="wo" d="M1210 600H1290M1210 578H1265V460H1290"/><path class="wi" d="M1210 600H1290M1210 578H1265V460H1290"/>
+<path class="r" d="M1250 560H1257A8 8 0 0 1 1273 560H1290"/>
+<g><rect class="b" x="40" y="75" width="130" height="80" rx="6"/><text class="h m" x="105" y="110">Supply</text><text class="t m" x="105" y="132">12 V, 2 A</text></g>
+<g><rect class="b" x="220" y="75" width="120" height="80" rx="6"/><text class="h m" x="280" y="110">Power jack</text><text class="t m" x="280" y="132">back wall</text></g>
+<g><rect class="w" x="400" y="65" width="130" height="60" rx="6"/><text class="h m" x="465" y="92">12V IN</text><text class="t m" x="465" y="112">2-way Wago</text></g>
+<g><rect class="b" x="590" y="65" width="110" height="60" rx="6"/><text class="h m" x="645" y="92">Fuse</text><text class="t m" x="645" y="112">2 A, 5 × 20</text></g>
+<g><rect class="w" x="780" y="65" width="150" height="60" rx="6"/><text class="h m" x="855" y="92">12V +</text><text class="t m" x="855" y="112">3-way Wago</text></g>
+<g><rect class="w" x="780" y="170" width="150" height="60" rx="6"/><text class="h m" x="855" y="197">12V −</text><text class="t m" x="855" y="217">3-way Wago</text></g>
+<g><rect class="b" x="420" y="290" width="180" height="90" rx="6"/><text class="h m" x="497" y="325">Converter</text><text class="t m" x="497" y="348">12 V to 5 V, 3 A</text><text class="s e" x="592" y="320">+</text><text class="s e" x="592" y="355">−</text></g>
+<text class="t" x="522" y="430">USB-C lead</text>
+<g><rect class="b" x="80" y="430" width="280" height="200" rx="6"/><text class="h" x="100" y="465">ESP32</text><text class="t" x="100" y="488">38-pin, screw terminals</text><text class="s e" x="350" y="475">USB-C</text><text class="s e" x="350" y="545">P25</text><text class="s e" x="350" y="595">GND</text><text class="s m" x="160" y="620">P4</text></g>
+<g><rect x="148" y="655" width="24" height="50" rx="4" fill="#ead9b5" stroke="#57606a" stroke-width="1.5"/><text class="t" x="184" y="685">1 kΩ resistor</text></g>
+<g><rect class="w" x="95" y="735" width="130" height="60" rx="6"/><text class="h m" x="160" y="762">HINGE</text><text class="t m" x="160" y="782">2-way Wago</text></g>
+<g><rect class="b" x="300" y="730" width="170" height="65" rx="6"/><text class="h m" x="385" y="758">Metal hinge</text><text class="t m" x="385" y="780">touch, yellow wire</text></g>
+<g><rect class="b" x="760" y="400" width="260" height="200" rx="6"/><text class="h m" x="890" y="556">MOSFET board</text><text class="t m" x="890" y="579">PWM dimmer</text><text class="s m" x="990" y="420">VIN +</text><text class="s m" x="935" y="420">VIN −</text><text class="s" x="770" y="472">TRIG/PWM</text><text class="s" x="770" y="540">GND</text><text class="s e" x="1010" y="448">OUT +</text><text class="s e" x="1010" y="575">OUT −</text></g>
+<g><rect class="w" x="1100" y="400" width="110" height="60" rx="6"/><text class="h m" x="1155" y="427">LIGHTS +</text><text class="t m" x="1155" y="447">3-way Wago</text></g>
+<g><rect class="w" x="1100" y="550" width="110" height="65" rx="6"/><text class="h m" x="1155" y="580">LIGHTS −</text><text class="t m" x="1155" y="600">3-way Wago</text></g>
+<g><rect class="b" x="1290" y="400" width="130" height="80" rx="6"/><text class="h m" x="1355" y="436">LED set 1</text><text class="t m" x="1355" y="458">red +, white −</text></g>
+<g><rect class="b" x="1290" y="540" width="130" height="80" rx="6"/><text class="h m" x="1355" y="576">LED set 2</text><text class="t m" x="1355" y="598">red +, white −</text></g>
+<g><rect x="760" y="680" width="660" height="80" rx="6" fill="#fff1f0" stroke="#d1242f" stroke-width="1.5"/><text class="h" x="780" y="713" fill="#a40e26">Never join LIGHTS − to 12V −</text><text class="t" x="780" y="738">LIGHTS − is the switched side. Joined to 12V −, the lights stay at full brightness.</text></g>
+</svg>
