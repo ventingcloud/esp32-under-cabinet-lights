@@ -39,8 +39,8 @@ and wire.
 | 1 | 12 V 2 A DC supply | |
 | 1 | [Threaded panel-mount power jack with leads](https://www.amazon.com/dp/B091PS6XQ4) | Fits an 11.2 mm hole |
 | 1 | [Inline fuse holder with a 2 A, 5 × 20 mm fuse](https://www.amazon.com/dp/B0DSBT9FL6) | Sold as a set. Use the 2 A fuse. |
-| 4 | 3-way Wago lever connector, grey 222 style | 12V +, 12V −, LIGHTS +, LIGHTS − |
-| 2 | 2-way Wago lever connector, grey 222 style | 12V IN, HINGE |
+| 4 | [3-way Wago lever connector, grey 222 style](https://www.amazon.com/dp/B09CKDWK4Q) | 12V +, 12V −, LIGHTS +, LIGHTS − |
+| 2 | [2-way Wago lever connector, grey 222 style](https://www.amazon.com/dp/B09CKDWK4Q) | 12V IN, HINGE |
 | 1 | [1 kΩ resistor, 1/2 W](https://www.amazon.com/dp/B0BR69B7GN) | In line with the hinge wire. 1/4 W is fine too. |
 | 6 | M3 × 8 pan head screw | 4 for the ESP32 base, 2 for the converter. Heads 6 mm or smaller. |
 | 4 | M3 × 12 countersunk screw | Lid |
